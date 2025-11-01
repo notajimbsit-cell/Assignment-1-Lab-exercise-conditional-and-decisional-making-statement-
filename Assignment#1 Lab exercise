@@ -1,0 +1,387 @@
+LAB- 1
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 5, b = 10, c = 5;
+
+    cout << "a == b: " << (a == b) << endl;
+    cout << "a != c: " << (a != c) << endl;
+    cout << "a < b: " << (a < b) << endl;
+    cout << "b > c: " << (b > c) << endl;
+    cout << "(a + c) <= b: " << ((a + c) <= b) << endl;
+    cout << "'A' < 'a': " << ('A' < 'a') << endl;
+
+    return 0;
+}
+
+
+
+Explanation:
+
+- We declare three integer variables `a`, `b`, and `c` with values 5, 10, and 5 respectively.
+- We use `cout` to display the results of the relational expressions.
+- The expressions are:
+    - `a == b`: checks if `a` is equal to `b`
+    - `a != c`: checks if `a` is not equal to `c`
+    - `a < b`: checks if `a` is less than `b`
+    - `b > c`: checks if `b` is greater than `c`
+    - `(a + c) <= b`: checks if the sum of `a` and `c` is less than or equal to `b`
+    - `'A' < 'a'`: checks if the character 'A' is less than the character 'a'
+
+Guide Questions:
+
+- What data types can be compared using relational operators?
+Relational operators can be used to compare built-in data types such as integers, floating-point numbers, characters, and boolean values. They can also be used to compare pointers and references.
+- How does ASCII value affect character comparisons?
+When comparing characters using relational operators, C++ compares their ASCII values. ASCII (American Standard Code for Information Interchange) is a character-encoding scheme that assigns unique numerical values to characters. For example, the ASCII value of 'A' is 65, and the ASCII value of 'a' is 97. Therefore, 'A' is less than 'a' because 65 is less than 97.
+- *Why does C++ return 1 for true and 0 for false?
+In C++, relational expressions evaluate to boolean values, which are represented as integers: 1 for true and 0 for false. This is because C++ was designed to be compatible with C, which did not have a built-in boolean type. This convention has been retained in C++ for compatibility and convenience.
+
+
+LAB- 2 
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num;
+    cout << "Enter a number: ";
+    cin >> num;
+
+    if (num > 0) {
+        cout << "The number is positive." << endl;
+    }
+
+    return 0;
+}
+
+Explanation:
+
+- We declare an integer variable `num` to store the user's input.
+- We prompt the user to enter a number using `cout`.
+- We read the user's input using `cin` and store it in `num`.
+- We use an `if` statement to check if `num` is greater than 0.
+- If the condition is true, we display the message "The number is positive." using `cout`.
+
+Guide Questions:
+
+- *What happens if the input is 0 or negative?*
+If the input is 0 or negative, the `if` statement's condition (`num > 0`) is false, and the code inside the `if` block is skipped. Therefore, no message is displayed.
+- *How does the program decide whether to execute the statement?*
+The program decides whether to execute the statement based on the condition specified in the `if` statement. In this case, the condition is `num > 0`. If this condition is true, the statement is executed. Otherwise, it is skipped.
+
+Additional Notes:
+
+- The `if` statement is a one-way selection statement, meaning it only executes the code inside the `if` block if the condition is true.
+- If you want to execute code when the condition is false, you can use an `else` statement.
+- You can also use `if-else` statements to execute different blocks of code based on multiple conditions.
+
+LAB-3 
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int grade;
+    cout << "Enter grade: ";
+    cin >> grade;
+
+    if (grade >= 75) {
+        cout << "Result: Pass" << endl;
+    } else {
+        cout << "Result: Fail" << endl;
+    }
+
+    return 0;
+}
+
+Explanation:
+
+- We declare an integer variable `grade` to store the student's grade.
+- We prompt the user to enter a grade using `cout`.
+- We read the user's input using `cin` and store it in `grade`.
+- We use an `if-else` statement to check if `grade` is greater than or equal to 75.
+- If the condition is true, we display "Result: Pass" using `cout`.
+- If the condition is false, we display "Result: Fail" using `cout` in the `else` block.
+
+Guide Questions:
+
+- *What happens if you remove the else part?*
+If you remove the `else` part, the program will only display "Result: Pass" if the grade is greater than or equal to 75. If the grade is less than 75, no message will be displayed. The program will simply skip the `if` block and continue executing the code after the `if` statement.
+- *Can you nest another if inside this structure?
+Yes, you can nest another `if` statement inside the `if-else` structure. This is called nested `if` statements. For example:
+if (grade >= 75) {
+    if (grade >= 90) {
+        cout << "Result: Pass with honors" << endl;
+    } else {
+        cout << "Result: Pass" << endl;
+    }
+} else {
+    cout << "Result: Fail" << endl;
+}
+
+In this example, we nest another `if` statement inside the `if` block to check if the grade is greater than or equal to 90. If it is, we display "Result: Pass with honors". Otherwise, we display "Result: Pass".
+
+LAB- 4
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int grade;
+    cout << "Enter grade: ";
+    cin >> grade;
+
+    if (grade >= 75) {
+        cout << "Congratulations!" << endl;
+        cout << "Keep up the good work." << endl;
+    } else {
+        cout << "Result: Fail" << endl;
+    }
+
+    return 0;
+}
+
+Explanation:
+
+- We declare an integer variable `grade` to store the student's grade.
+- We prompt the user to enter a grade using `cout`.
+- We read the user's input using `cin` and store it in `grade`.
+- We use an `if-else` statement to check if `grade` is greater than or equal to 75.
+- If the condition is true, we display two messages: "Congratulations!" and "Keep up the good work." using `cout`. We group these two statements into one logical block using braces `{}`.
+- If the condition is false, we display "Result: Fail" using `cout` in the `else` block.
+
+Guide Questions:
+
+- *What error occurs if braces are omitted?*
+If braces are omitted, the `if` statement will only consider the first statement after it as part of the `if` block. The second statement will be executed regardless of the condition. This can lead to logical errors in the program. For example:
+if (grade >= 75)
+    cout << "Congratulations!" << endl;
+    cout << "Keep up the good work." << endl;
+
+In this case, "Keep up the good work." will be displayed even if the grade is less than 75.
+- *Why are compound statements useful in decision-making?
+Compound statements are useful in decision-making because they allow us to group multiple statements into one logical block. This makes it easier to manage complex decision-making processes and ensures that all the statements are executed as a single unit. It also improves the readability of the code by clearly indicating which statements are part of the decision-making process.
+
+LAB-5 
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int grade;
+    cout << "Enter grade: ";
+    cin >> grade;
+
+    if (grade >= 90) {
+        cout << "Remark: Excellent" << endl;
+    } else if (grade >= 80) {
+        cout << "Remark: Very Good" << endl;
+    } else if (grade >= 75) {
+        cout << "Remark: Satisfactory" << endl;
+    } else {
+        cout << "Remark: Fail" << endl;
+    }
+
+    return 0;
+}
+
+Alternatively, you can use nested if statements:
+#include <iostream>
+using namespace std;
+
+int main() {
+    int grade;
+    cout << "Enter grade: ";
+    cin >> grade;
+
+    if (grade >= 75) {
+        if (grade >= 90) {
+            cout << "Remark: Excellent" << endl;
+        } else if (grade >= 80) {
+            cout << "Remark: Very Good" << endl;
+        } else {
+            cout << "Remark: Satisfactory" << endl;
+        }
+    } else {
+        cout << "Remark: Fail" << endl;
+    }
+
+    return 0;
+}
+
+Explanation:
+
+- We declare an integer variable `grade` to store the student's grade.
+- We prompt the user to enter a grade using `cout`.
+- We read the user's input using `cin` and store it in `grade`.
+- We use nested if statements or an if-else chain to check the grade and display the equivalent remark.
+
+Guide Questions:
+
+- *How does nesting differ from a simple if-else chain?*
+Nesting if statements means placing one if statement inside another. This allows us to check multiple conditions in a more organized way. A simple if-else chain, on the other hand, checks conditions one after another. Nesting is useful when we need to check conditions that are related to each other, while an if-else chain is useful when we need to check unrelated conditions.
+- *What's the advantage of using nested conditions?*
+The advantage of using nested conditions is that it allows us to check multiple conditions in a more organized and readable way. It also reduces the number of conditions we need to check, making the code more efficient. Additionally, nesting helps to avoid repetitive conditions, making the code easier to maintain and understand.
+
+LAB- 6
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int choice;
+    const double PI = 3.14159;
+    double radius, length, width;
+
+    cout << "Simple Menu:" << endl;
+    cout << "1. Compute Area of Circle" << endl;
+    cout << "2. Compute Area of Rectangle" << endl;
+    cout << "3. Exit" << endl;
+    cout << "Enter your choice: ";
+    cin >> choice;
+
+    switch(choice) {
+        case 1:
+            cout << "Enter radius of circle: ";
+            cin >> radius;
+            cout << "Area of Circle: " << PI * radius * radius << endl;
+            break;
+        case 2:
+            cout << "Enter length of rectangle: ";
+            cin >> length;
+            cout << "Enter width of rectangle: ";
+            cin >> width;
+            cout << "Area of Rectangle: " << length * width << endl;
+            break;
+        case 3:
+            cout << "Goodbye!" << endl;
+            break;
+        default:
+            cout << "Invalid choice." << endl;
+    }
+
+    return 0;
+}
+
+Explanation:
+
+- We declare an integer variable `choice` to store the user's menu selection.
+- We display a simple menu to the user and prompt them to enter their choice.
+- We use a `switch` statement to handle the different menu options.
+- For each case, we perform the corresponding calculation and display the result.
+- We use the `break` statement to exit the `switch` block after executing the corresponding case.
+- If the user enters an invalid choice, we display an error message using the `default` case.
+
+Guide Questions:
+
+- *What happens if you omit a break statement?
+If you omit a `break` statement, the program will continue executing the code in the next case, even if the condition is not met. This is known as "falling through" to the next case. This can lead to unexpected behavior and errors. It's generally a good practice to include a `break` statement at the end of each case.
+- *When would you prefer a switch over nested ifs?
+You would prefer a `switch` statement over nested `if` statements when:
+    - You need to handle multiple alternatives based on a single variable or expression.
+    - The alternatives are discrete and distinct, such as menu options or error codes.
+    - You want to make the code more readable and maintainable by avoiding deep nesting.
+    - You want to take advantage of the `break` statement to exit the `switch` block early.
+
+LAB- 7
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int grade, courseCode;
+    string courseName;
+
+    cout << "Enter grade (0-100): ";
+    cin >> grade;
+    cout << "Enter course code (1-3): ";
+    cin >> courseCode;
+
+    // Determine the student's remark
+    string remark;
+    if (grade >= 75) {
+        remark = "Pass";
+    } else {
+        remark = "Fail";
+    }
+
+    // Display the course name based on the code entered
+    switch (courseCode) {
+        case 1:
+            courseName = "Introduction to Programming";
+            break;
+        case 2:
+            courseName = "Data Structures";
+            break;
+        case 3:
+            courseName = "Algorithms";
+            break;
+        default:
+            courseName = "Invalid course code";
+    }
+
+    cout << "Result: " << remark << endl;
+    cout << "Course: " << courseName << endl;
+
+    return 0;
+}
+
+Explanation:
+
+- We declare integer variables `grade` and `courseCode` to store the user's input.
+- We prompt the user to enter a grade and a course code.
+- We use an `if-else` statement to determine the student's remark (Pass/Fail) based on the grade.
+- We use a `switch` statement to display the course name based on the course code entered.
+- We display the result and course name to the user.
+
+Alternative Solution using else if:
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int grade, courseCode;
+    string courseName;
+
+    cout << "Enter grade (0-100): ";
+    cin >> grade;
+    cout << "Enter course code (1-3): ";
+    cin >> courseCode;
+
+    // Determine the student's remark
+    string remark;
+    if (grade >= 75) {
+        remark = "Pass";
+    } else {
+        remark = "Fail";
+    }
+
+    // Display the course name based on the code entered
+    if (courseCode == 1) {
+        courseName = "Introduction to Programming";
+    } else if (courseCode == 2) {
+        courseName = "Data Structures";
+    } else if (courseCode == 3) {
+        courseName = "Algorithms";
+    } else {
+        courseName = "Invalid course code";
+    }
+
+    cout << "Result: " << remark << endl;
+    cout << "Course: " << courseName << endl;
+
+    return 0;
+}
+
+In this alternative solution, we use `else if` statements instead of a `switch` statement to display the course name based on the course code entered.
+
+
